@@ -34,25 +34,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-    // SYSTEME.IO FORM TRIGGER
-    const joinBtn = document.getElementById("join-btn");
-
-    if (joinBtn) {
-        joinBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-
-            // Remove existing script if present to force re-execution
-            const existingScript = document.getElementById("form-script-tag-22636690");
-            if (existingScript) {
-                existingScript.remove();
-            }
-
-            const script = document.createElement("script");
-            script.id = "form-script-tag-22636690";
-            script.src = "https://limam.systeme.io/public/remote/page/37621392a3ec5bf3841c78500f0be4813b8d6856.js";
-            script.type = "text/javascript";
-            document.body.appendChild(script);
-        });
-    }
 });
-
