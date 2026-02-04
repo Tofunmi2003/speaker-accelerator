@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Intersection Observer for scroll animations
     const observerOptions = {
         root: null,
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
-            
+
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 targetElement.scrollIntoView({
@@ -36,30 +36,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-    // MODAL LOGIC
-    const modal = document.getElementById("payment-modal");
-    const btn = document.getElementById("join-btn");
-    const span = document.getElementsByClassName("close-modal")[0];
+// SYSTEME.IO FORM TRIGGER
+const joinBtn = document.getElementById("join-btn");
 
-    // Open modal
-    if(btn) {
-        btn.onclick = function(e) {
-            e.preventDefault();
-            modal.style.display = "block";
-        }
-    }
+if (joinBtn) {
+    joinBtn.addEventListener("click", function (e) {
+        e.preventDefault();
 
-    // Close on X
-    if(span) {
-        span.onclick = function() {
-            modal.style.display = "none";
+        // Inject the Systeme.io script if it hasn't been added yet
+        if (!document.getElementById("form-script-tag-22636690")) {
+            const script = document.createElement("script");
+            script.id = "form-script-tag-22636690";
+            script.src = "https://limam.systeme.io/public/remote/page/37621392a3ec5bf3841c78500f0be4813b8d6856.js";
+            script.type = "text/javascript";
+            document.body.appendChild(script);
         }
-    }
-
-    // Close on click outside
-    window.onclick = function(event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
+    });
+}
 
