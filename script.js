@@ -35,3 +35,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+    // MODAL LOGIC
+    const modal = document.getElementById("payment-modal");
+    const btn = document.getElementById("join-btn");
+    const span = document.getElementsByClassName("close-modal")[0];
+
+    // Open modal
+    if(btn) {
+        btn.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = "block";
+        }
+    }
+
+    // Close on X
+    if(span) {
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+    }
+
+    // Close on click outside
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
